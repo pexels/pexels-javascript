@@ -11,6 +11,13 @@ export interface PaginationParams extends Params {
   page?: number;
 }
 
+export interface PhotoFilterParams extends Params {
+  orientation?: "landscape" | "portrait" | "square";
+  size?: "large" | "medium" | "small";
+  color?: string;
+  locale?: string;
+}
+
 export interface VideoFilterParams extends Params {
   min_width?: number;
   max_width?: number;

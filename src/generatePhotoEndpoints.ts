@@ -2,6 +2,7 @@ import createFetchWrapper from "./createFetchWrapper";
 import {
   Photo,
   PaginationParams,
+  PhotoFilterParams,
   ErrorResponse,
   Photos,
   PhotosWithTotalResults,
@@ -18,7 +19,7 @@ export default function generatePhotoEndpoints(apiKey: string) {
 
   return {
     search(
-      params: PaginationParams & { query: string }
+      params: PaginationParams & PhotoFilterParams & { query: string }
     ): Promise<SearchReturn> {
       return fetchWrapper(`/search`, params);
     },
