@@ -2,6 +2,10 @@ export interface ErrorResponse {
   error: string;
 }
 
+export interface WithHeaders {
+  headers: Headers;
+}
+
 export interface Params {
   [key: string]: string | number | undefined;
 }
@@ -25,7 +29,7 @@ export interface VideoFilterParams extends Params {
   max_duration?: number;
 }
 
-interface PaginationObject {
+export interface PaginationObject {
   url?: string;
   page: number;
   per_page: number;
