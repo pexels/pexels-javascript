@@ -15,7 +15,6 @@ export default function createFetchWrapper(apiKey: string, type: AllowedTypes) {
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      "User-Agent": "Pexels/JavaScript",
       Authorization: apiKey,
     },
   };
@@ -24,12 +23,19 @@ export default function createFetchWrapper(apiKey: string, type: AllowedTypes) {
 
   return <T extends Params>(path: string, params?: T) =>
     fetch(`${baseUrl}${path}?${stringifyParams(params || {})}`, options).then(
-      (response) => {
+      async (response) => {
         if (!response.ok) {
           throw new Error(response.statusText);
         }
 
-        return response.json();
+        const json = await response.json();
+
+        Object.defineProperty(json, "headers", {
+          value: response.headers,
+          enumerable: false,
+        });
+
+        return json;
       }
     );
 }

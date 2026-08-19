@@ -5,11 +5,12 @@ import {
   Video,
   Videos,
   VideoFilterParams,
+  WithHeaders,
 } from "./types";
 
-type SearchReturn = Videos | ErrorResponse;
-type PopularReturn = Videos | ErrorResponse;
-type ShowReturn = Video;
+type SearchReturn = (Videos | ErrorResponse) & WithHeaders;
+type PopularReturn = (Videos | ErrorResponse) & WithHeaders;
+type ShowReturn = Video & WithHeaders;
 
 export default function generatePhotoEndpoints(apiKey: string) {
   const fetchWrapper = createFetchWrapper(apiKey, "video");

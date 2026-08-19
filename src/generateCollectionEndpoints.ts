@@ -1,26 +1,38 @@
 import createFetchWrapper from "./createFetchWrapper";
-import { Collection, PaginationParams, ErrorResponse, Medium } from "./types";
+import {
+  Collection,
+  PaginationParams,
+  ErrorResponse,
+  Medium,
+  WithHeaders,
+} from "./types";
 
-type AllReturn =
+type AllReturn = (
   | {
       page: number;
       per_page: number;
       collections: Collection[];
     }
-  | ErrorResponse;
+  | ErrorResponse
+) &
+  WithHeaders;
 
-type MediaReturn =
+type MediaReturn = (
   | {
       page: number;
       per_page: number;
       total_results: number;
       media: (Medium & { type: "Video" | "Photo" })[];
     }
-  | ErrorResponse;
+  | ErrorResponse
+) &
+  WithHeaders;
 
-type FeaturedReturn =
+type FeaturedReturn = (
   | { page: number; per_page: number; collections: Collection[] }
-  | ErrorResponse;
+  | ErrorResponse
+) &
+  WithHeaders;
 
 export default function generateCollectionEndpoints(apiKey: string) {
   const fetchWrapper = createFetchWrapper(apiKey, "collections");
